@@ -113,6 +113,12 @@ Sama seperti grafik sebelumnya, namun untuk semester 1 (Curricular_units_1st_sem
   ![Distribution of Approved 1st Semester Courses by Status](https://github.com/Rahmat-Ramadhan15/jji-dropout-predictor/blob/1a20a8a0fcda74cb3e05cfff7f502fd5e77fc6a4/assets/s2.png)
 
 ## Menjalankan Sistem Machine Learning
+
+Prototype sistem prediksi dropout mahasiswa ini telah di-deploy ke **Streamlit Community Cloud** dan dapat diakses secara langsung melalui tautan berikut:
+
+* **Tautan Aplikasi (Streamlit Cloud):** [https://NAMA-APP-KAMU.streamlit.app](https://NAMA-APP-KAMU.streamlit.app)
+  
+### Menjalankan Secara Lokal
 1. Cara Menjalankan file app.py. Setelah virtual environment diaktifkan dan semua dependensi terinstal, maka dapat menggunakan perintah berikut.
   ```
   streamlit run app.py
