@@ -353,20 +353,20 @@ if st.button("Prediksi Potensi Dropout"):
     prediction = model.predict(input_data_processed)
     prediction_proba = model.predict_proba(input_data_processed)
 
-    # --- Tampilkan Hasil ---
+    # --- Tampilkan Hasil (0 = Dropout, 1 = Graduate) ---
     st.subheader("Hasil Prediksi")
-    if prediction[0] == 1:
-        st.error(f"⚠️ Siswa ini **berpotensi DO** dengan probabilitas: **{prediction_proba[0][1]*100:.2f}%**")
+    if prediction[0] == 0:
+        st.error(f"⚠️ Siswa ini **berpotensi DO (Dropout)** dengan probabilitas: **{prediction_proba[0][0]*100:.2f}%**")
         st.markdown("""
         <div style='background-color:#ffe6e6;padding:10px;border-radius:5px;border:1px solid #ffcccc'>
-        🧠 **Rekomendasi**: Lakukan bimbingan akademik dan evaluasi psikososial secepat mungkin.
+        🧠 <b>Rekomendasi</b>: Lakukan bimbingan akademik dan evaluasi psikososial secepat mungkin.
         </div>
         """, unsafe_allow_html=True)
     else:
-        st.success(f"✅ Siswa ini **kemungkinan besar lulus** dengan probabilitas: **{prediction_proba[0][0]*100:.2f}%**")
+        st.success(f"✅ Siswa ini **kemungkinan besar lulus (Graduate)** dengan probabilitas: **{prediction_proba[0][1]*100:.2f}%**")
         st.markdown("""
         <div style='background-color:#e6ffe6;padding:10px;border-radius:5px;border:1px solid #ccffcc'>
-        🟢 **Rekomendasi**: Tetap pantau perkembangan akademik siswa secara berkala.
+        🟢 <b>Rekomendasi</b>: Tetap pantau perkembangan akademik siswa secara berkala.
         </div>
         """, unsafe_allow_html=True)
 
