@@ -116,7 +116,7 @@ Sama seperti grafik sebelumnya, namun untuk semester 1 (Curricular_units_1st_sem
 
 Prototype sistem prediksi dropout mahasiswa ini telah di-deploy ke **Streamlit Community Cloud** dan dapat diakses secara langsung melalui tautan berikut:
 
-* **Tautan Aplikasi (Streamlit Cloud):** [https://NAMA-APP-KAMU.streamlit.app](https://NAMA-APP-KAMU.streamlit.app)
+* **Tautan Aplikasi (Streamlit Cloud):** https://jji-dropout-predictor.streamlit.app/
   
 ### Menjalankan Secara Lokal
 1. Cara Menjalankan file app.py. Setelah virtual environment diaktifkan dan semua dependensi terinstal, maka dapat menggunakan perintah berikut.
@@ -141,14 +141,22 @@ Prototype sistem prediksi dropout mahasiswa ini telah di-deploy ke **Streamlit C
    ![UI2](https://github.com/Rahmat-Ramadhan15/jji-dropout-predictor/blob/1a20a8a0fcda74cb3e05cfff7f502fd5e77fc6a4/assets/ui2.png)
 
 ## Conclusion
-Proyek ini berhasil membangun sistem prediksi risiko dropout mahasiswa berbasis data akademik, demografis, dan finansial. Dengan memanfaatkan algoritma machine learning dan visualisasi interaktif melalui dashboard Metabase, institusi pendidikan seperti Jaya Jaya Institut kini dapat:
+Berdasarkan hasil eksplorasi data, visualisasi dashboard Metabase, dan pemodelan machine learning terhadap 4.424 data mahasiswa Jaya Jaya Institut (tingkat kelulusan 49,93%, dropout 32,12%, dan masih aktif/enrolled 17,95%), dapat disimpulkan hal-hal berikut:
 
-1. Mengidentifikasi mahasiswa yang berisiko tinggi mengalami dropout secara lebih dini.
-2. Mengetahui faktor-faktor utama yang memengaruhi dropout, seperti performa akademik di semester awal, keterlambatan pembayaran biaya kuliah, dan status beasiswa.
-3. Memantau kondisi dan tren dropout mahasiswa secara real-time melalui dashboard interaktif.
-4. Mengoptimalkan pengambilan keputusan dan alokasi sumber daya untuk intervensi yang lebih tepat sasaran.
+### 1. Faktor-Faktor yang Berpengaruh terhadap Dropout
+Berdasarkan analisis *feature importance* dari model machine learning, faktor utama yang paling memengaruhi status dropout mahasiswa adalah:
+- **Performa akademik semester 2:** Jumlah mata kuliah yang disetujui (`Curricular_units_2nd_sem_approved`) dan rata-rata nilai (`Curricular_units_2nd_sem_grade`).
+- **Performa akademik semester 1:** Jumlah mata kuliah yang disetujui (`Curricular_units_1st_sem_approved`).
+- **Faktor finansial:** Ketepatan pembayaran biaya kuliah (`Tuition_fees_up_to_date`) serta status penerima beasiswa (`Scholarship_holder`).
 
-Dengan adanya sistem prediktif ini, diharapkan pihak kampus dapat mengambil langkah-langkah strategis untuk menekan angka dropout dan meningkatkan angka kelulusan mahasiswa.
+### 2. Karakteristik Umum Mahasiswa yang Melakukan Dropout
+Mahasiswa yang berisiko tinggi mengalami dropout umumnya memiliki karakteristik sebagai berikut:
+- **Jumlah mata kuliah lulus rendah di semester awal:** Menyelesaikan lebih sedikit mata kuliah pada semester 1 dan semester 2 dibandingkan mahasiswa yang lulus (`Graduate`).
+- **Capaian nilai akademik rendah:** Memiliki rata-rata nilai yang rendah pada dua semester pertama.
+- **Mengalami kendala finansial:** Memiliki tunggakan atau keterlambatan pembayaran biaya kuliah (`Tuition_fees_up_to_date` tidak lancar).
+- **Tidak menerima beasiswa:** Sebagian besar bukan merupakan penerima beasiswa (`Scholarship_holder`).
+
+Dengan adanya sistem prediksi berbasis Streamlit dan dashboard pemantauan Metabase ini, Jaya Jaya Institut kini dapat mendeteksi risiko dropout lebih dini, memantau kondisi mahasiswa secara interaktif, serta memprioritaskan intervensi akademik maupun finansial secara tepat sasaran.
 
 ### Rekomendasi Action Items
 Berikut adalah beberapa rekomendasi tindakan yang dapat dilakukan oleh pihak institusi berdasarkan hasil analisis dan sistem yang telah dibangun:
